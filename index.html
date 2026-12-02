@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HQ Falada: As Aventuras de Mamãe Carlamitertech</title>
+    <title>HQ: As Aventuras de Mamãe Carlamitertech e sua Turminha</title>
     <!-- Fontes temáticas de HQ do Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,18 +137,27 @@
             background: var(--cm-red);
             color: #fff;
             text-shadow: 1px 1px 0 var(--ink-black);
-            animation: pulseMovie 1.5s infinite;
         }
 
-        @keyframes pulseMovie {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.04); }
+        .comic-btn.recording {
+            background: #7f1d1d;
+            color: #fff;
+            animation: pulseRec 1.2s infinite;
+        }
+
+        @keyframes pulseRec {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.03); }
         }
 
         .comic-btn.active-mode {
             background: var(--cm-blue);
             color: #fff;
             text-shadow: 1px 1px 0 var(--ink-black);
+        }
+
+        .comic-btn.sound-on {
+            background: var(--cm-green);
         }
 
         /* Barra de Progresso */
@@ -231,7 +240,6 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* Textura sutil de retícula (Halftone) no fundo da página */
         .comic-sheet::before {
             content: "";
             position: absolute;
@@ -242,7 +250,6 @@
             z-index: 0;
         }
 
-        /* Cabeçalho da Página da HQ */
         .sheet-header {
             position: relative;
             z-index: 2;
@@ -276,7 +283,6 @@
             text-shadow: 2px 2px 0 var(--cm-gold);
         }
 
-        /* Grades de Painéis Variadas por Página */
         .panels-grid {
             position: relative;
             z-index: 2;
@@ -298,7 +304,6 @@
             .comic-sheet { padding: 14px; }
         }
 
-        /* Estilo de cada Painel (Quadro) */
         .panel {
             position: relative;
             background: #ffffff;
@@ -310,12 +315,6 @@
             flex-direction: column;
             min-height: 280px;
             transition: transform 0.2s ease;
-        }
-
-        .panel.highlight-speaking {
-            border-color: var(--cm-red);
-            box-shadow: 5px 5px 0 var(--cm-red);
-            transform: scale(1.01);
         }
 
         .panel-badge {
@@ -498,6 +497,7 @@
 
         <div class="toolbar-controls">
             <button id="btn-movie" class="comic-btn movie-mode" onclick="toggleMovieMode()">🎬 Modo Filme Falado</button>
+            <button id="btn-record" class="comic-btn" onclick="toggleVideoRecording()">🔴 Gravar Vídeo (Baixar)</button>
             <button id="btn-cover" class="comic-btn" onclick="stopMovie(); goToPage(0)">🏠 Capa</button>
             <button id="btn-mode" class="comic-btn" onclick="stopMovie(); toggleReadMode()">📜 Ver Todas</button>
             <button id="btn-sound" class="comic-btn sound-on" onclick="toggleSound()">🔊 Som: Ligado</button>
@@ -514,7 +514,58 @@
 
     <script>
         /* ==========================================================================
-           1. SISTEMA DE VOZ FALADA (SYNTHESIS) E ANIMAÇÃO DE BOCA / LIPSINC
+           1. GRAVAÇÃO AUTOMÁTICA DE VÍDEO (MEDIA RECORDER API)
+           ========================================================================== */
+        let mediaRecorder = null;
+        let recordedChunks = [];
+
+        async function toggleVideoRecording() {
+            const btn = document.getElementById('btn-record');
+            
+            if (!mediaRecorder || mediaRecorder.state === "inactive") {
+                try {
+                    // Solicita gravação da aba/janela atual do navegador
+                    const stream = await navigator.mediaDevices.getDisplayMedia({
+                        video: { mediaSource: "screen" },
+                        audio: true
+                    });
+
+                    recordedChunks = [];
+                    mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+
+                    mediaRecorder.ondataavailable = (event) => {
+                        if (event.data.size > 0) recordedChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'HQ_Mamae_Carlamitertech.webm';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        btn.textContent = "🔴 Gravar Vídeo (Baixar)";
+                        btn.classList.remove('recording');
+                        alert("Vídeo gravado e baixado com sucesso! Você pode convertê-lo para MP4 se preferir.");
+                    };
+
+                    mediaRecorder.start();
+                    btn.textContent = "⏹️ Parar e Baixar Vídeo";
+                    btn.classList.add('recording');
+                    alert("Dica: Selecione a aba atual do navegador para gravar o filme falado com som e imagem perfeitos. Quando terminar, clique em 'Parar e Baixar Vídeo'!");
+                } catch (err) {
+                    alert("A gravação foi cancelada ou não permitida pelo navegador.");
+                }
+            } else {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        /* ==========================================================================
+           2. SISTEMA DE VOZ FALADA (SYNTHESIS) E ANIMAÇÃO DE BOCA / LIPSINC
            ========================================================================== */
         let soundEnabled = true;
         let isSpeaking = false;
@@ -530,15 +581,14 @@
             window.speechSynthesis.cancel();
             const utterance = new SpeechSynthesisUtterance(text);
             utterance.lang = 'pt-BR';
-            utterance.rate = 1.05; // Velocidade dinâmica estilo desenho
+            utterance.rate = 1.05;
 
-            // Definir tom de voz por personagem
             if (speakerName.includes('Carlamitertech') || speakerName.includes('Carla')) {
-                utterance.pitch = 1.1; // Feminino agradável
+                utterance.pitch = 1.1;
             } else if (speakerName.includes('Bluey')) {
-                utterance.pitch = 1.4; // Voz jovem / infantil
+                utterance.pitch = 1.4;
             } else if (speakerName.includes('Robô')) {
-                utterance.pitch = 0.65; // Tom metálico grave
+                utterance.pitch = 0.65;
             } else {
                 utterance.pitch = 1.0;
             }
@@ -566,7 +616,6 @@
         }
 
         function triggerMouthAnimation(speaking) {
-            // Anima visualmente todas as bocas visíveis no painel atual
             const mouths = document.querySelectorAll('.character-mouth, .robot-mouth');
             mouths.forEach(m => {
                 if (speaking) {
@@ -588,7 +637,7 @@
         }
 
         /* ==========================================================================
-           2. SINTETIZADOR DE EFEITOS SONOROS DE HQ
+           3. SINTETIZADOR DE EFEITOS SONOROS DE HQ
            ========================================================================== */
         let audioCtx = null;
 
@@ -661,7 +710,7 @@
         }
 
         /* ==========================================================================
-           3. COMPONENTES SVG COM BOCAS ANIMÁVEIS
+           4. COMPONENTES SVG COM BOCAS ANIMÁVEIS
            ========================================================================== */
         const SVG_DEFS = `
             <defs>
@@ -793,7 +842,7 @@
         }
 
         /* ==========================================================================
-           4. DADOS DAS PÁGINAS DA HQ
+           5. DADOS DAS PÁGINAS DA HQ
            ========================================================================== */
         const COMIC_PAGES = [
             {
@@ -887,7 +936,7 @@
         ];
 
         /* ==========================================================================
-           5. CONTROLE DE NAVEGAÇÃO E MODO FILME
+           6. CONTROLE DE NAVEGAÇÃO E MODO FILME
            ========================================================================== */
         let currentPage = 0;
         let readAllMode = false;
@@ -1016,9 +1065,9 @@
             <section class="cover-sheet">
                 <div class="cover-rays"></div>
                 <div class="cover-content">
-                    <span class="cover-issue-pill">EDIÇÃO FALADA • 10 PÁGINAS</span>
+                    <span class="cover-issue-pill">EDIÇÃO FALADA & GRAVÁVEL • 10 PÁGINAS</span>
                     <h1 class="cover-title">As Aventuras de Mamãe Carlamitertech e sua Turminha</h1>
-                    <p class="cover-subtitle">Clique no botão superior "Modo Filme Falado" para assistir os personagens dublando a história!</p>
+                    <p class="cover-subtitle">Clique em "Modo Filme Falado" para assistir e em "Gravar Vídeo" para gerar seu arquivo!</p>
                     <div class="cover-art-frame">${getCoverArtSVG()}</div>
                     <button class="start-cta" onclick="goToPage(1)">🚀 INICIAR LEITURA</button>
                 </div>
