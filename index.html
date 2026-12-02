@@ -1,0 +1,1903 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HQ: As Aventuras de Mamãe Carlamitertech e sua Turminha</title>
+    <!-- Fontes temáticas de HQ do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-desk: #111827;
+            --bg-desk-pattern: #1f2937;
+            --comic-paper: #fffdf7;
+            --ink-black: #12131a;
+            --cm-blue: #00a8ff;
+            --cm-navy: #0c2461;
+            --cm-orange: #ff793f;
+            --cm-green: #2ed573;
+            --cm-gold: #ffd32a;
+            --cm-red: #ff3f34;
+            --shadow-hard: 5px 5px 0px var(--ink-black);
+            --shadow-soft: 0 12px 30px rgba(0,0,0,0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive, sans-serif;
+            background-color: var(--bg-desk);
+            background-image: 
+                radial-gradient(var(--bg-desk-pattern) 2px, transparent 2px),
+                radial-gradient(var(--bg-desk-pattern) 2px, var(--bg-desk) 2px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            color: var(--ink-black);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Barra Superior de Controle */
+        .top-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(90deg, #091534 0%, #0f2964 50%, #091534 100%);
+            border-bottom: 4px solid var(--ink-black);
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .brand-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .brand-badge .logo-pill {
+            background: var(--cm-blue);
+            color: var(--ink-black);
+            font-family: 'Bangers', cursive;
+            font-size: 1.35rem;
+            letter-spacing: 1px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 3px solid var(--ink-black);
+            box-shadow: 3px 3px 0 var(--ink-black);
+        }
+
+        .brand-badge span.title-mini {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #e0f2fe;
+        }
+
+        .toolbar-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .comic-btn {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 3px solid var(--ink-black);
+            background: #ffffff;
+            color: var(--ink-black);
+            box-shadow: 3px 3px 0 var(--ink-black);
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            user-select: none;
+        }
+
+        .comic-btn:hover:not(:disabled) {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--ink-black);
+            background: #f0f9ff;
+        }
+
+        .comic-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink-black);
+        }
+
+        .comic-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .comic-btn.primary {
+            background: var(--cm-gold);
+        }
+
+        .comic-btn.active-mode {
+            background: var(--cm-blue);
+            color: #fff;
+            text-shadow: 1px 1px 0 var(--ink-black);
+        }
+
+        .comic-btn.sound-on {
+            background: var(--cm-green);
+        }
+
+        /* Barra de Progresso */
+        .progress-wrapper {
+            width: 100%;
+            height: 8px;
+            background: #060d21;
+            border-bottom: 2px solid var(--ink-black);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cm-blue), var(--cm-green), var(--cm-gold));
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Seletor Rápido de Páginas */
+        .page-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 12px 12px 4px;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .page-pill {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink-black);
+            background: #1e293b;
+            color: #e2e8f0;
+            font-family: 'Bangers', cursive;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 var(--ink-black);
+            transition: all 0.15s;
+        }
+
+        .page-pill:hover {
+            background: #334155;
+            transform: translateY(-2px);
+        }
+
+        .page-pill.active {
+            background: var(--cm-gold);
+            color: var(--ink-black);
+            transform: scale(1.1);
+            box-shadow: 3px 3px 0 var(--ink-black);
+        }
+
+        /* Área Principal da HQ */
+        .reader-stage {
+            flex: 1;
+            width: 100%;
+            max-width: 1040px;
+            margin: 12px auto 30px;
+            padding: 0 14px;
+        }
+
+        /* Folha de HQ (Comic Sheet) */
+        .comic-sheet {
+            background: var(--comic-paper);
+            border: 5px solid var(--ink-black);
+            border-radius: 18px;
+            box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.75);
+            padding: 20px;
+            margin-bottom: 34px;
+            position: relative;
+            overflow: hidden;
+            animation: pageEnter 0.35s ease-out;
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(14px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Textura sutil de retícula (Halftone) no fundo da página */
+        .comic-sheet::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(18, 19, 26, 0.06) 1.2px, transparent 1.2px);
+            background-size: 10px 10px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Cabeçalho da Página da HQ */
+        .sheet-header {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 4px solid var(--ink-black);
+        }
+
+        .page-number-tag {
+            background: var(--cm-navy);
+            color: #fff;
+            font-family: 'Bangers', cursive;
+            font-size: 1.35rem;
+            letter-spacing: 1.5px;
+            padding: 4px 16px;
+            border-radius: 10px;
+            border: 3px solid var(--ink-black);
+            box-shadow: 3px 3px 0 var(--cm-blue);
+        }
+
+        .page-chapter-title {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+            color: var(--ink-black);
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 var(--cm-gold);
+        }
+
+        /* Grades de Painéis Variadas por Página */
+        .panels-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            gap: 16px;
+        }
+
+        /* Layouts de Grade */
+        .grid-2x2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-hero-top {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .grid-hero-top .panel:first-child {
+            grid-column: 1 / -1;
+        }
+
+        .grid-3-story {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .grid-3-story .panel:first-child {
+            grid-column: 1 / -1;
+        }
+
+        .grid-finale {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .grid-finale .panel:first-child {
+            grid-column: 1 / -1;
+        }
+        .grid-finale .panel:last-child {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 720px) {
+            .grid-2x2, .grid-hero-top, .grid-3-story, .grid-finale {
+                grid-template-columns: 1fr;
+            }
+            .comic-sheet {
+                padding: 14px;
+            }
+        }
+
+        /* Estilo de cada Painel (Quadro) */
+        .panel {
+            position: relative;
+            background: #ffffff;
+            border: 4px solid var(--ink-black);
+            border-radius: 14px;
+            box-shadow: 5px 5px 0 var(--ink-black);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 280px;
+            transition: transform 0.2s ease;
+        }
+
+        .panel:hover {
+            transform: translateY(-2px);
+        }
+
+        .panel-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            z-index: 15;
+            background: var(--ink-black);
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            opacity: 0.85;
+        }
+
+        /* Área da Ilustração SVG */
+        .panel-art {
+            width: 100%;
+            flex: 1;
+            min-height: 230px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .panel-art svg {
+            width: 100%;
+            height: 100%;
+            max-height: 310px;
+            display: block;
+        }
+
+        /* Caixas de Narração (Amarela/Azul estilo HQ clássica) */
+        .narration-box {
+            position: relative;
+            z-index: 12;
+            background: linear-gradient(135deg, #fff59d 0%, #ffe082 100%);
+            border-bottom: 3.5px solid var(--ink-black);
+            padding: 9px 14px;
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--ink-black);
+            box-shadow: 0 3px 0 rgba(0,0,0,0.12);
+        }
+
+        .narration-box.blue-caption {
+            background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
+        }
+
+        /* Container de Diálogos / Balões */
+        .dialogue-layer {
+            position: relative;
+            z-index: 12;
+            padding: 10px 12px 12px;
+            background: #ffffff;
+            border-top: 3px solid var(--ink-black);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .speech-bubble {
+            position: relative;
+            background: #ffffff;
+            border: 3px solid var(--ink-black);
+            border-radius: 18px;
+            padding: 8px 13px;
+            box-shadow: 3px 3px 0 var(--ink-black);
+            font-size: 0.98rem;
+            line-height: 1.32;
+            font-weight: 700;
+            color: var(--ink-black);
+        }
+
+        .speech-bubble .speaker-tag {
+            display: inline-block;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 2px solid var(--ink-black);
+            margin-bottom: 4px;
+            margin-right: 6px;
+        }
+
+        .speaker-carla { background: #38bdf8; color: #082f49; }
+        .speaker-bluey { background: #fb923c; color: #431407; }
+        .speaker-green { background: #4ade80; color: #052e16; }
+        .speaker-orange { background: #fbbf24; color: #451a03; }
+        .speaker-citizens { background: #e879f9; color: #4a044e; }
+
+        /* Balão de Alarme / Grito */
+        .speech-bubble.shout {
+            background: #fff1f2;
+            border-color: #be123c;
+            box-shadow: 4px 4px 0 #be123c;
+            animation: subtleShake 2.8s infinite;
+        }
+
+        @keyframes subtleShake {
+            0%, 92%, 100% { transform: rotate(0deg); }
+            94% { transform: rotate(-1deg); }
+            96% { transform: rotate(1.2deg); }
+            98% { transform: rotate(-0.8deg); }
+        }
+
+        /* Onomatopeias Dinâmicas */
+        .onomatopoeia {
+            position: absolute;
+            z-index: 14;
+            font-family: 'Bangers', cursive;
+            font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+            letter-spacing: 1.5px;
+            padding: 3px 11px;
+            border-radius: 12px;
+            border: 3px solid var(--ink-black);
+            box-shadow: 3px 3px 0 var(--ink-black);
+            pointer-events: none;
+            animation: popFloat 2.2s ease-in-out infinite;
+        }
+
+        .ono-bip {
+            background: var(--cm-green);
+            color: var(--ink-black);
+            top: 12px;
+            right: 12px;
+            transform: rotate(6deg);
+        }
+
+        .ono-alarm {
+            background: var(--cm-red);
+            color: #fff;
+            text-shadow: 2px 2px 0 var(--ink-black);
+            top: 12px;
+            right: 12px;
+            transform: rotate(-5deg);
+        }
+
+        .ono-sleep {
+            background: #c7d2fe;
+            color: #1e1b4b;
+            top: 12px;
+            right: 14px;
+            transform: rotate(4deg);
+        }
+
+        @keyframes popFloat {
+            0%, 100% { transform: scale(1) rotate(5deg); }
+            50% { transform: scale(1.08) rotate(2deg); }
+        }
+
+        /* CAPA DA HQ */
+        .cover-sheet {
+            background: radial-gradient(circle at 50% 30%, #1d4ed8 0%, #0f172a 85%);
+            border: 6px solid var(--ink-black);
+            border-radius: 22px;
+            box-shadow: 12px 12px 0 rgba(0,0,0,0.8);
+            padding: 28px 20px 32px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-rays {
+            position: absolute;
+            inset: -50%;
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(56, 189, 248, 0.14) 0deg 12deg,
+                transparent 12deg 24deg
+            );
+            animation: spinSlow 45s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .cover-issue-pill {
+            display: inline-block;
+            background: var(--cm-gold);
+            color: var(--ink-black);
+            font-family: 'Bangers', cursive;
+            font-size: 1.15rem;
+            letter-spacing: 1.5px;
+            padding: 5px 18px;
+            border-radius: 999px;
+            border: 3px solid var(--ink-black);
+            box-shadow: 4px 4px 0 var(--ink-black);
+            margin-bottom: 14px;
+        }
+
+        .cover-title {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(2.3rem, 6vw, 4.1rem);
+            line-height: 1.05;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 
+                4px 4px 0 var(--ink-black),
+                -2px -2px 0 var(--ink-black),
+                0 6px 0 var(--cm-blue);
+            margin-bottom: 12px;
+        }
+
+        .cover-subtitle {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            color: #bae6fd;
+            margin-bottom: 20px;
+        }
+
+        .cover-art-frame {
+            background: #fffbeb;
+            border: 5px solid var(--ink-black);
+            border-radius: 20px;
+            box-shadow: 8px 8px 0 var(--ink-black);
+            max-width: 680px;
+            margin: 0 auto 22px;
+            overflow: hidden;
+        }
+
+        .cast-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 20px 0 26px;
+            text-align: left;
+        }
+
+        .cast-card {
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--ink-black);
+            border: 3px solid var(--ink-black);
+            border-radius: 14px;
+            padding: 10px 12px;
+            box-shadow: 4px 4px 0 var(--ink-black);
+        }
+
+        .cast-card h4 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cast-card p {
+            font-size: 0.85rem;
+            line-height: 1.3;
+            color: #334155;
+        }
+
+        .start-cta {
+            font-family: 'Bangers', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+            color: var(--ink-black);
+            padding: 14px 36px;
+            border-radius: 16px;
+            border: 4px solid var(--ink-black);
+            box-shadow: 6px 6px 0 var(--ink-black);
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .start-cta:hover {
+            transform: translate(-2px, -2px) scale(1.03);
+            box-shadow: 8px 8px 0 var(--ink-black);
+        }
+
+        /* Rodapé de Navegação */
+        .bottom-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #0f172a;
+            border: 4px solid var(--ink-black);
+            border-radius: 16px;
+            padding: 14px 18px;
+            box-shadow: 6px 6px 0 var(--ink-black);
+            color: #fff;
+        }
+
+        .page-indicator-text {
+            font-family: 'Bangers', cursive;
+            font-size: 1.35rem;
+            letter-spacing: 1px;
+            color: var(--cm-gold);
+        }
+
+        /* Rodapé Final Estilizado da Página 10 */
+        .finale-logo-banner {
+            background: linear-gradient(135deg, #0c2461 0%, #1e3799 50%, #0c2461 100%);
+            border: 4px solid var(--ink-black);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 5px 5px 0 var(--ink-black);
+        }
+
+        .finale-logo-banner h2 {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+            letter-spacing: 2px;
+            color: var(--cm-gold);
+            text-shadow: 3px 3px 0 var(--ink-black);
+            margin-bottom: 6px;
+        }
+
+        .finale-logo-banner .cm-slogan {
+            display: inline-block;
+            background: var(--cm-blue);
+            color: var(--ink-black);
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 999px;
+            border: 2.5px solid var(--ink-black);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior Fixa -->
+    <header class="top-toolbar">
+        <div class="brand-badge" onclick="goToPage(0)" title="Voltar para a Capa">
+            <span class="logo-pill">CMtech HQ</span>
+            <span class="title-mini">Mamãe Carlamitertech e sua Turminha</span>
+        </div>
+
+        <div class="toolbar-controls">
+            <button id="btn-cover" class="comic-btn" onclick="goToPage(0)">🏠 Capa</button>
+            <button id="btn-mode" class="comic-btn" onclick="toggleReadMode()">📜 Ver Todas as Páginas</button>
+            <button id="btn-sound" class="comic-btn sound-on" onclick="toggleSound()">🔊 Som: Ligado</button>
+        </div>
+    </header>
+
+    <!-- Barra de Progresso -->
+    <div class="progress-wrapper">
+        <div id="progress-bar" class="progress-fill"></div>
+    </div>
+
+    <!-- Seletor Rápido de Páginas (1 a 10) -->
+    <nav id="page-pills-nav" class="page-pills" aria-label="Seletor de páginas"></nav>
+
+    <!-- Palco Principal da HQ -->
+    <main id="reader-stage" class="reader-stage"></main>
+
+    <script>
+        /* ==========================================================================
+           1. SINTETIZADOR DE ÁUDIO (WEB AUDIO API) - EFEITOS SONOROS DE HQ
+           ========================================================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'page') {
+                    // Som suave de virar página / clique
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(580, now + 0.09);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else if (type === 'bip') {
+                    // Som robótico "Bip-bop!"
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(660, now);
+                    osc.frequency.setValueAtTime(880, now + 0.08);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now);
+                    osc.stop(now + 0.18);
+                } else if (type === 'alarm') {
+                    // Som de alerta "Zzzzt! Bip!"
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.linearRampToValueAtTime(240, now + 0.15);
+                    osc.frequency.linearRampToValueAtTime(520, now + 0.28);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'success') {
+                    // Acorde mágico de vitória
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    osc.frequency.setValueAtTime(1046.5, now + 0.3); // C6
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                }
+            } catch (e) {
+                // Ignora bloqueios de áudio se houver
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('btn-sound');
+            if (soundEnabled) {
+                btn.textContent = '🔊 Som: Ligado';
+                btn.classList.add('sound-on');
+                playSound('bip');
+            } else {
+                btn.textContent = '🔇 Som: Mudo';
+                btn.classList.remove('sound-on');
+            }
+        }
+
+        /* ==========================================================================
+           2. COMPONENTES DE ILUSTRAÇÃO SVG FIÉIS AOS PERSONAGENS DE REFERÊNCIA
+           ========================================================================== */
+        const SVG_DEFS = `
+            <defs>
+                <!-- Gradiente Cabelo Azul Vibrante da Mamãe Carla -->
+                <linearGradient id="carlaHairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1e40af"/>
+                    <stop offset="50%" stop-color="#2563eb"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+                <!-- Pele Carla -->
+                <linearGradient id="carlaSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fcd5b5"/>
+                    <stop offset="100%" stop-color="#eab38f"/>
+                </linearGradient>
+                <!-- Polo CMtech Azul Marinho -->
+                <linearGradient id="cmNavyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#172554"/>
+                    <stop offset="100%" stop-color="#09112e"/>
+                </linearGradient>
+                <!-- Pele Azul Vibrante da Bluey -->
+                <radialGradient id="blueySkin" cx="45%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="70%" stop-color="#0284c7"/>
+                    <stop offset="100%" stop-color="#0369a1"/>
+                </radialGradient>
+                <!-- Cabelo Castanho Bluey -->
+                <linearGradient id="blueyHair" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#92400e"/>
+                    <stop offset="100%" stop-color="#451a03"/>
+                </linearGradient>
+                <!-- Jaqueta Laranja Bluey -->
+                <linearGradient id="orangeJacket" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fb923c"/>
+                    <stop offset="100%" stop-color="#c2410c"/>
+                </linearGradient>
+                <!-- Metal Prateado dos Robôs -->
+                <linearGradient id="robotMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="45%" stop-color="#94a3b8"/>
+                    <stop offset="85%" stop-color="#475569"/>
+                    <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+                <!-- Brilho Olho Verde -->
+                <radialGradient id="greenEyeGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#bbf7d0"/>
+                    <stop offset="55%" stop-color="#22c55e"/>
+                    <stop offset="100%" stop-color="#14532d"/>
+                </radialGradient>
+                <!-- Brilho Olho Laranja -->
+                <radialGradient id="orangeEyeGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="55%" stop-color="#f97316"/>
+                    <stop offset="100%" stop-color="#7c2d12"/>
+                </radialGradient>
+                <!-- Madeira da Mesa -->
+                <linearGradient id="woodTable" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+            </defs>
+        `;
+
+        // Personagem: Mamãe Carlamitertech (Carla)
+        function drawCarla(x, y, scale = 1, pose = 'smile') {
+            const armRaised = pose === 'determined' || pose === 'wave';
+            return `
+            <g transform="translate(${x}, ${y}) scale(${scale})">
+                <!-- Cabelo Azul Longo Ondulado (atrás) -->
+                <path d="M-38,-35 C-55,10 -58,70 -44,120 C-30,130 30,130 44,120 C58,70 55,10 38,-35 Z" fill="url(#carlaHairGrad)" stroke="#12131a" stroke-width="3"/>
+                <!-- Corpo / Camisa Polo Azul Marinho CMtech -->
+                <path d="M-36,28 C-42,55 -40,95 -36,125 L36,125 C40,95 42,55 36,28 C22,22 -22,22 -36,28 Z" fill="url(#cmNavyGrad)" stroke="#12131a" stroke-width="3"/>
+                <!-- Gola Polo -->
+                <polygon points="-14,25 0,42 14,25 8,20 -8,20" fill="#1e3a8a" stroke="#12131a" stroke-width="2"/>
+                <!-- Logo CMtech no peito -->
+                <g transform="translate(14, 52)">
+                    <path d="M-8,0 C-8,-5 -2,-7 1,-4 C4,-7 10,-4 9,1 C11,2 10,5 7,5 L-7,5 C-10,5 -11,1 -8,0 Z" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+                    <text x="0" y="13" font-family="Fredoka, sans-serif" font-size="7.5" font-weight="bold" fill="#38bdf8" text-anchor="middle">CMtech</text>
+                    <text x="0" y="19" font-family="sans-serif" font-size="3.8" fill="#e0f2fe" text-anchor="middle">Conectando você</text>
+                </g>
+                <!-- Pescoço -->
+                <rect x="-9" y="10" width="18" height="18" rx="6" fill="url(#carlaSkin)" stroke="#12131a" stroke-width="2.5"/>
+                <!-- Rosto -->
+                <path d="M-24,-30 C-26,-5 -18,16 0,16 C18,16 26,-5 24,-30 C22,-48 -22,-48 -24,-30 Z" fill="url(#carlaSkin)" stroke="#12131a" stroke-width="3"/>
+                <!-- Cabelo Azul Frontal / Ondas -->
+                <path d="M-26,-28 C-28,-50 28,-50 26,-28 C34,-15 36,20 30,55 C24,35 24,-10 14,-28 C2,-35 -12,-32 -22,-15 C-26,5 -26,35 -30,55 C-36,20 -34,-15 -26,-28 Z" fill="url(#carlaHairGrad)" stroke="#12131a" stroke-width="2.5"/>
+                <!-- Sobrancelhas -->
+                <path d="M-16,-19 Q-9,-23 -3,-19" fill="none" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M3,-19 Q9,-23 16,-19" fill="none" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Olhos -->
+                <ellipse cx="-9" cy="-12" rx="3.8" ry="3" fill="#12131a"/>
+                <circle cx="-10" cy="-13" r="1.1" fill="#fff"/>
+                <ellipse cx="9" cy="-12" rx="3.8" ry="3" fill="#12131a"/>
+                <circle cx="8" cy="-13" r="1.1" fill="#fff"/>
+                <!-- Óculos Modernos Transparentes com Aro Azulado -->
+                <rect x="-20" y="-18" width="17" height="12" rx="4" fill="rgba(186,230,253,0.28)" stroke="#38bdf8" stroke-width="2.2"/>
+                <rect x="3" y="-18" width="17" height="12" rx="4" fill="rgba(186,230,253,0.28)" stroke="#38bdf8" stroke-width="2.2"/>
+                <line x1="-3" y1="-13" x2="3" y2="-13" stroke="#38bdf8" stroke-width="2.2"/>
+                <!-- Sorriso / Batom Rosa -->
+                <path d="M-8,2 Q0,10 8,2 Q0,5 -8,2 Z" fill="#e11d48" stroke="#12131a" stroke-width="1.5"/>
+                <!-- Braços -->
+                ${armRaised ? `
+                    <path d="M-36,35 L-15,65 L18,58" fill="none" stroke="url(#carlaSkin)" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M-36,35 L-15,65 L18,58" fill="none" stroke="#12131a" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M36,35 L15,68 L-16,60" fill="none" stroke="url(#carlaSkin)" stroke-width="11" stroke-linecap="round"/>
+                ` : `
+                    <path d="M-35,34 Q-45,62 -20,76" fill="none" stroke="url(#carlaSkin)" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M35,34 Q42,60 12,18" fill="none" stroke="url(#carlaSkin)" stroke-width="10" stroke-linecap="round"/>
+                    <!-- Relógio Smartwatch -->
+                    <rect x="14" y="34" width="10" height="7" rx="2" fill="#0f172a"/>
+                `}
+            </g>`;
+        }
+
+        // Personagem: Bluey (Menina Azul)
+        function drawBluey(x, y, scale = 1, pose = 'wave') {
+            return `
+            <g transform="translate(${x}, ${y}) scale(${scale})">
+                <!-- Cabelo Castanho Ondulado (fundo) -->
+                <path d="M-34,-26 C-45,0 -44,32 -30,44 C-15,50 15,50 30,44 C44,32 45,0 34,-26 Z" fill="url(#blueyHair)" stroke="#12131a" stroke-width="3"/>
+                <!-- Jaqueta Laranja + Camiseta Azul Clara -->
+                <path d="M-28,26 L28,26 L33,95 L-33,95 Z" fill="url(#orangeJacket)" stroke="#12131a" stroke-width="3"/>
+                <rect x="-11" y="26" width="22" height="69" fill="#bae6fd" stroke="#12131a" stroke-width="2"/>
+                <!-- Fones de Ouvido Prateados no Pescoço -->
+                <path d="M-18,24 Q0,38 18,24" fill="none" stroke="#475569" stroke-width="5"/>
+                <rect x="-24" y="18" width="11" height="16" rx="5" fill="#cbd5e1" stroke="#12131a" stroke-width="2.5"/>
+                <rect x="13" y="18" width="11" height="16" rx="5" fill="#cbd5e1" stroke="#12131a" stroke-width="2.5"/>
+                <!-- Cabeça Cartoon Azul Vibrante -->
+                <circle cx="0" cy="-8" r="26" fill="url(#blueySkin)" stroke="#12131a" stroke-width="3"/>
+                <!-- Franja Castanha Dividida -->
+                <path d="M-26,-12 C-24,-36 24,-36 26,-12 C18,-24 4,-24 0,-18 C-4,-24 -18,-24 -26,-12 Z" fill="url(#blueyHair)" stroke="#12131a" stroke-width="2.5"/>
+                <!-- Olhos Grandes Expressivos -->
+                <circle cx="-9" cy="-8" r="7" fill="#ffffff" stroke="#12131a" stroke-width="2"/>
+                <circle cx="-8" cy="-8" r="3.8" fill="#12131a"/>
+                <circle cx="-9.5" cy="-9.5" r="1.5" fill="#ffffff"/>
+                <circle cx="9" cy="-8" r="7" fill="#ffffff" stroke="#12131a" stroke-width="2"/>
+                <circle cx="8" cy="-8" r="3.8" fill="#12131a"/>
+                <circle cx="6.5" cy="-9.5" r="1.5" fill="#ffffff"/>
+                <!-- Sorriso Alegre -->
+                <path d="M-9,4 Q0,16 9,4 Z" fill="#881337" stroke="#12131a" stroke-width="2"/>
+                <path d="M-5,10 Q0,14 5,10" fill="#fb7185"/>
+                <!-- Braços -->
+                <path d="M-28,32 Q-38,55 -22,72" fill="none" stroke="#ea580c" stroke-width="11" stroke-linecap="round"/>
+                ${pose === 'wave' ? `
+                    <path d="M28,32 Q44,18 46,-2" fill="none" stroke="#ea580c" stroke-width="11" stroke-linecap="round"/>
+                    <circle cx="47" cy="-6" r="8" fill="url(#blueySkin)" stroke="#12131a" stroke-width="2.2"/>
+                ` : `
+                    <path d="M28,32 Q38,55 22,72" fill="none" stroke="#ea580c" stroke-width="11" stroke-linecap="round"/>
+                `}
+            </g>`;
+        }
+
+        // Personagem: Robô 1 (Verde) ou Robô 2 (Laranja)
+        function drawRobot(x, y, scale = 1, color = 'green', pose = 'normal') {
+            const eyeFill = color === 'green' ? 'url(#greenEyeGlow)' : 'url(#orangeEyeGlow)';
+            const strokeGlow = color === 'green' ? '#22c55e' : '#f97316';
+            const headTilt = pose === 'thinking' ? 'rotate(8)' : (pose === 'scared' ? 'rotate(-10)' : 'rotate(0)');
+            return `
+            <g transform="translate(${x}, ${y}) scale(${scale})">
+                <!-- Tronco Metálico Articulado -->
+                <rect x="-26" y="24" width="52" height="58" rx="14" fill="url(#robotMetal)" stroke="#12131a" stroke-width="3"/>
+                <rect x="-16" y="34" width="32" height="22" rx="6" fill="#334155" stroke="#12131a" stroke-width="2"/>
+                <!-- Luz no Peito -->
+                <circle cx="0" cy="45" r="5" fill="${eyeFill}" stroke="#12131a" stroke-width="1.5"/>
+                <!-- Pescoço -->
+                <rect x="-8" y="14" width="16" height="12" fill="#64748b" stroke="#12131a" stroke-width="2.5"/>
+                <!-- Cabeça Robótica -->
+                <g transform="${headTilt}">
+                    <rect x="-26" y="-34" width="52" height="48" rx="22" fill="url(#robotMetal)" stroke="#12131a" stroke-width="3"/>
+                    <!-- Orelhas / Antenas Laterais -->
+                    <rect x="-32" y="-18" width="7" height="18" rx="3" fill="#475569" stroke="#12131a" stroke-width="2"/>
+                    <rect x="25" y="-18" width="7" height="18" rx="3" fill="#475569" stroke="#12131a" stroke-width="2"/>
+                    <!-- Grandes Olhos Redondos Brilhantes -->
+                    <circle cx="-11" cy="-12" r="9.5" fill="#1e293b" stroke="#12131a" stroke-width="2.5"/>
+                    <circle cx="-11" cy="-12" r="6.8" fill="${eyeFill}" stroke="${strokeGlow}" stroke-width="1"/>
+                    <circle cx="-13" cy="-14" r="2" fill="#ffffff"/>
+
+                    <circle cx="11" cy="-12" r="9.5" fill="#1e293b" stroke="#12131a" stroke-width="2.5"/>
+                    <circle cx="11" cy="-12" r="6.8" fill="${eyeFill}" stroke="${strokeGlow}" stroke-width="1"/>
+                    <circle cx="9" cy="-14" r="2" fill="#ffffff"/>
+                    <!-- Boca -->
+                    ${pose === 'scared' ? `
+                        <ellipse cx="0" cy="4" rx="7" ry="6" fill="#0f172a" stroke="#12131a" stroke-width="2"/>
+                    ` : `
+                        <path d="M-10,2 Q0,11 10,2 Z" fill="#0f172a" stroke="#12131a" stroke-width="2"/>
+                    `}
+                </g>
+                <!-- Braços Metálicos -->
+                ${pose === 'scared' ? `
+                    <path d="M-26,32 L-44,4 L-26,-16" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M26,32 L44,4 L26,-16" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+                ` : pose === 'thumbsup' ? `
+                    <path d="M-26,34 L-36,64 L-12,68" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M26,34 L38,54 L20,46" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+                    <circle cx="18" cy="42" r="7" fill="#cbd5e1" stroke="#12131a" stroke-width="2"/>
+                ` : `
+                    <path d="M-26,34 Q-38,56 -24,74" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M26,34 Q38,56 24,74" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+                `}
+            </g>`;
+        }
+
+        // Elemento de Cenário: Mesa de Madeira com Café Fumegante e Vela Acesa
+        function drawLabTable(x, y, width = 340) {
+            const half = width / 2;
+            return `
+            <g transform="translate(${x}, ${y})">
+                <!-- Pernas da Mesa -->
+                <rect x="${-half + 18}" y="12" width="14" height="65" rx="4" fill="#92400e" stroke="#12131a" stroke-width="2.5"/>
+                <rect x="${half - 32}" y="12" width="14" height="65" rx="4" fill="#92400e" stroke="#12131a" stroke-width="2.5"/>
+                <!-- Tampo de Madeira -->
+                <rect x="${-half}" y="0" width="${width}" height="18" rx="6" fill="url(#woodTable)" stroke="#12131a" stroke-width="3"/>
+                <!-- Xícara Esquerda + Vapor -->
+                <g transform="translate(${-half + 65}, -14)">
+                    <ellipse cx="0" cy="14" rx="18" ry="4" fill="#f1f5f9" stroke="#12131a" stroke-width="2"/>
+                    <path d="M-12,0 L12,0 L9,13 L-9,13 Z" fill="#fef3c7" stroke="#12131a" stroke-width="2"/>
+                    <path d="M-4,-5 Q-8,-14 -2,-22 M4,-5 Q8,-14 2,-22" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <!-- Vela Acesa em Copo de Vidro no Centro -->
+                <g transform="translate(0, -18)">
+                    <rect x="-11" y="0" width="22" height="18" rx="3" fill="rgba(255,255,255,0.65)" stroke="#12131a" stroke-width="2"/>
+                    <rect x="-8" y="6" width="16" height="11" fill="#fde047"/>
+                    <path d="M0,-8 C5,-2 4,4 0,4 C-4,4 -5,-2 0,-8 Z" fill="#f97316"/>
+                    <circle cx="0" cy="-2" r="2.5" fill="#fef08a"/>
+                </g>
+                <!-- Xícara Direita + Vapor -->
+                <g transform="translate(${half - 65}, -14)">
+                    <ellipse cx="0" cy="14" rx="18" ry="4" fill="#f1f5f9" stroke="#12131a" stroke-width="2"/>
+                    <path d="M-12,0 L12,0 L9,13 L-9,13 Z" fill="#fef3c7" stroke="#12131a" stroke-width="2"/>
+                    <path d="M-3,-5 Q-7,-14 -1,-22 M4,-5 Q8,-14 2,-22" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                </g>
+            </g>`;
+        }
+
+        // Ilustração Especial da Capa
+        function getCoverArtSVG() {
+            return `
+            <svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg">
+                ${SVG_DEFS}
+                <!-- Fundo Aconchegante Iluminado -->
+                <rect width="640" height="310" fill="#fff7ed"/>
+                <circle cx="320" cy="155" r="220" fill="#ffedd5"/>
+                <!-- Monitores CMtech ao fundo -->
+                <rect x="35" y="28" width="120" height="72" rx="10" fill="#0f172a" stroke="#12131a" stroke-width="3"/>
+                <path d="M55,75 L75,55 L95,65 L125,40" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <rect x="485" y="28" width="120" height="72" rx="10" fill="#0f172a" stroke="#12131a" stroke-width="3"/>
+                <circle cx="545" cy="64" r="20" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="90 30"/>
+                <!-- Os 4 Personagens Reunidos -->
+                ${drawCarla(145, 132, 1.15, 'smile')}
+                ${drawBluey(265, 145, 1.05, 'wave')}
+                ${drawRobot(390, 138, 1.08, 'green', 'thumbsup')}
+                ${drawRobot(505, 148, 0.98, 'orange', 'thinking')}
+                <!-- Mesa de Madeira da CMtech em Primeiro Plano -->
+                ${drawLabTable(320, 232, 460)}
+            </svg>`;
+        }
+
+        /* ==========================================================================
+           3. DADOS COMPLETOS DAS 10 PÁGINAS DO ROTEIRO + CENAS SVG DE CADA PAINEL
+           ========================================================================== */
+        const COMIC_PAGES = [
+            {
+                pageNumber: 1,
+                title: "O Despertar da Conexão",
+                gridClass: "grid-2x2",
+                panels: [
+                    {
+                        label: "Painel 1",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#fef3c7"/>
+                            <!-- Janela com Cidade Criativa -->
+                            <rect x="24" y="20" width="110" height="85" rx="8" fill="#bae6fd" stroke="#12131a" stroke-width="3"/>
+                            <rect x="36" y="55" width="22" height="50" fill="#3b82f6"/>
+                            <rect x="65" y="42" width="26" height="63" fill="#1d4ed8"/>
+                            <rect x="98" y="62" width="22" height="43" fill="#60a5fa"/>
+                            <!-- Computadores Piscando -->
+                            <rect x="160" y="24" width="210" height="90" rx="12" fill="#0f172a" stroke="#12131a" stroke-width="3.5"/>
+                            <text x="265" y="58" font-family="Bangers, cursive" font-size="22" fill="#38bdf8" text-anchor="middle">LABORATÓRIO CMtech</text>
+                            <circle cx="195" cy="85" r="8" fill="#22c55e"/>
+                            <circle cx="220" cy="85" r="8" fill="#f97316"/>
+                            <circle cx="245" cy="85" r="8" fill="#38bdf8"/>
+                            <!-- Fios Coloridos -->
+                            <path d="M20,130 Q100,105 180,135 T380,120" fill="none" stroke="#00a8ff" stroke-width="5"/>
+                            <path d="M20,142 Q120,165 220,132 T380,145" fill="none" stroke="#ff793f" stroke-width="5"/>
+                            <!-- Mesa e Xícaras Fumegantes -->
+                            ${drawLabTable(200, 175, 310)}
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 2",
+                        narration: "No coração do mundo digital, onde a inovação encontra o afeto...",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#e0f2fe"/>
+                            <circle cx="200" cy="120" r="140" fill="#bae6fd"/>
+                            ${drawCarla(145, 115, 1.35, 'smile')}
+                            <!-- Tablet Holográfico Flutuante -->
+                            <g transform="translate(265, 115) rotate(-8)">
+                                <rect x="-55" y="-42" width="110" height="84" rx="10" fill="rgba(14,165,233,0.28)" stroke="#0284c7" stroke-width="3"/>
+                                <circle cx="0" cy="0" r="22" fill="none" stroke="#0369a1" stroke-width="3" stroke-dasharray="10 5"/>
+                                <text x="0" y="5" font-family="Fredoka, sans-serif" font-size="11" font-weight="bold" fill="#0c4a6e" text-anchor="middle">CMtech OS</text>
+                            </g>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 3",
+                        dialogues: [
+                            { speaker: "Bluey", style: "speaker-bluey", text: "Bom dia, Mamãe Carla! O que vamos inventar hoje para conectar o mundo?" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#ffedd5"/>
+                            ${drawCarla(130, 122, 1.15, 'smile')}
+                            ${drawBluey(270, 122, 1.18, 'wave')}
+                            <!-- Estrelinhas de alegria -->
+                            <text x="325" y="55" font-size="28">✨</text>
+                            <text x="200" y="48" font-size="24">💙</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 4",
+                        ono: { text: "BIP-BOP!", cls: "ono-bip" },
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#dcfce7"/>
+                            <!-- Porta do Laboratório -->
+                            <rect x="40" y="18" width="320" height="205" rx="12" fill="#f1f5f9" stroke="#12131a" stroke-width="3.5"/>
+                            ${drawRobot(145, 126, 1.15, 'green', 'thumbsup')}
+                            ${drawRobot(265, 134, 1.05, 'orange', 'normal')}
+                            <!-- Notas musicais metálicas -->
+                            <text x="72" y="68" font-family="Bangers, cursive" font-size="22" fill="#15803d">♪ CLANK!</text>
+                        </svg>`
+                    }
+                ]
+            },
+            {
+                pageNumber: 2,
+                title: "O Chamado de Alerta",
+                gridClass: "grid-2x2",
+                panels: [
+                    {
+                        label: "Painel 1",
+                        ono: { text: "ALERTA!", cls: "ono-alarm" },
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#450a0a"/>
+                            <!-- Tela Principal Piscando em Vermelho -->
+                            <rect x="28" y="24" width="344" height="192" rx="16" fill="#dc2626" stroke="#12131a" stroke-width="4"/>
+                            <rect x="42" y="38" width="316" height="164" rx="10" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2"/>
+                            <text x="200" y="88" font-family="Bangers, cursive" font-size="34" fill="#fef08a" text-anchor="middle" letter-spacing="2">⚠️ ERRO GLOBAL ⚠️</text>
+                            <text x="200" y="130" font-family="Fredoka, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">Queda de Conexão na</text>
+                            <text x="200" y="158" font-family="Fredoka, sans-serif" font-size="22" font-weight="bold" fill="#fde047" text-anchor="middle">Cidade Criativa!</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 2",
+                        dialogues: [
+                            { speaker: "Robô Verde", style: "speaker-green", shout: true, text: "Alerta vermelho! O sinal de wi-fi das ideias sumiu de repente! Como vamos viver sem memes e tutoriais?" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#fee2e2"/>
+                            <!-- Linhas de susto -->
+                            <circle cx="200" cy="120" r="105" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="14 10"/>
+                            ${drawRobot(200, 128, 1.32, 'green', 'scared')}
+                            <text x="85" y="65" font-family="Bangers, cursive" font-size="32" fill="#dc2626">!?</text>
+                            <text x="295" y="65" font-family="Bangers, cursive" font-size="32" fill="#dc2626">!?</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 3",
+                        dialogues: [
+                            { speaker: "Robô Laranja", style: "speaker-orange", text: "Análise lógica indica uma sobrecarga no Núcleo Central de Fibra Óptica." }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#fef3c7"/>
+                            ${drawRobot(155, 128, 1.25, 'orange', 'thinking')}
+                            <!-- Gráfico de Diagnóstico -->
+                            <rect x="245" y="45" width="125" height="130" rx="10" fill="#0f172a" stroke="#12131a" stroke-width="3"/>
+                            <polyline points="260,145 280,115 300,135 325,70 355,155" fill="none" stroke="#f97316" stroke-width="4"/>
+                            <text x="307" y="165" font-family="sans-serif" font-size="10" fill="#fde047" text-anchor="middle">NÚCLEO: SOBRECARGA</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 4",
+                        dialogues: [
+                            { speaker: "Mamãe Carla", style: "speaker-carla", text: "Sem pânico, turma! Hora de colocar a mão na massa e mostrar o poder do CMtech!" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#dbeafe"/>
+                            <polygon points="200,10 240,90 330,90 258,142 285,225 200,175 115,225 142,142 70,90 160,90" fill="#93c5fd" opacity="0.5"/>
+                            ${drawCarla(200, 120, 1.32, 'determined')}
+                        </svg>`
+                    }
+                ]
+            },
+            {
+                pageNumber: 3,
+                title: "Rumo à Aventura",
+                gridClass: "grid-2x2",
+                panels: [
+                    {
+                        label: "Painel 1",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#0f172a"/>
+                            <!-- Carla-Móvel Futurista Voador -->
+                            <g transform="translate(215, 130)">
+                                <ellipse cx="0" cy="45" rx="135" ry="16" fill="#00a8ff" opacity="0.45"/>
+                                <path d="M-130,20 C-120,-35 80,-42 140,12 C150,24 135,38 110,38 L-115,38 C-135,38 -135,28 -130,20 Z" fill="#1e3a8a" stroke="#38bdf8" stroke-width="4"/>
+                                <path d="M-65,-15 C-35,-42 45,-40 80,-8 L-65,-8 Z" fill="#7dd3fc" opacity="0.85"/>
+                                <text x="0" y="22" font-family="Bangers, cursive" font-size="22" fill="#fde047" text-anchor="middle" letter-spacing="1.5">CARLA-MÓVEL</text>
+                            </g>
+                            ${drawCarla(65, 138, 0.85, 'determined')}
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 2",
+                        dialogues: [
+                            { speaker: "Bluey", style: "speaker-bluey", text: "Oba! Viagem cibernética! Posso escolher a trilha sonora?" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#e0f2fe"/>
+                            ${drawBluey(200, 130, 1.32, 'wave')}
+                            <!-- Fones na cabeça e notas musicais -->
+                            <path d="M162,115 C162,75 238,75 238,115" fill="none" stroke="#334155" stroke-width="8"/>
+                            <text x="95" y="75" font-size="30">🎵</text>
+                            <text x="285" y="70" font-size="30">🎶</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 3",
+                        dialogues: [
+                            { speaker: "Robô Verde", style: "speaker-green", text: "Motores prontos, energia a 100%!" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#dcfce7"/>
+                            <!-- Propulsor Traseiro -->
+                            <rect x="20" y="75" width="95" height="90" rx="14" fill="#1e293b" stroke="#12131a" stroke-width="3.5"/>
+                            <circle cx="68" cy="120" r="28" fill="#00a8ff"/>
+                            ${drawRobot(195, 128, 1.15, 'green', 'thumbsup')}
+                            ${drawRobot(305, 134, 1.05, 'orange', 'thumbsup')}
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 4",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#091534"/>
+                            <!-- Céu Urbano Noturno -->
+                            <rect x="20" y="150" width="45" height="90" fill="#1e293b"/>
+                            <rect x="75" y="125" width="55" height="115" fill="#334155"/>
+                            <rect x="280" y="135" width="50" height="105" fill="#1e293b"/>
+                            <rect x="340" y="115" width="45" height="125" fill="#334155"/>
+                            <!-- Rastro de Pixels Brilhantes -->
+                            <rect x="45" y="110" width="18" height="18" fill="#38bdf8"/>
+                            <rect x="78" y="95" width="16" height="16" fill="#fde047"/>
+                            <rect x="115" y="82" width="20" height="20" fill="#22c55e"/>
+                            <!-- Carla-Móvel Decolando -->
+                            <g transform="translate(245, 72) rotate(-18)">
+                                <path d="M-75,12 C-65,-22 45,-25 85,8 C92,16 80,25 65,25 L-65,25 Z" fill="#2563eb" stroke="#38bdf8" stroke-width="3"/>
+                                <ellipse cx="0" cy="28" rx="70" ry="8" fill="#38bdf8"/>
+                            </g>
+                        </svg>`
+                    }
+                ]
+            },
+            {
+                pageNumber: 4,
+                title: "O Obstáculo do Labirinto de Cabos",
+                gridClass: "grid-2x2",
+                panels: [
+                    {
+                        label: "Painel 1",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#1e1b4b"/>
+                            <!-- Emaranhado de Cabos Gigantes em Nó -->
+                            <path d="M30,220 C80,40 320,40 370,220" fill="none" stroke="#ef4444" stroke-width="18" stroke-linecap="round"/>
+                            <path d="M50,30 C160,210 240,210 350,30" fill="none" stroke="#38bdf8" stroke-width="18" stroke-linecap="round"/>
+                            <path d="M20,120 C140,30 260,210 380,110" fill="none" stroke="#facc15" stroke-width="16" stroke-linecap="round"/>
+                            <circle cx="200" cy="120" r="46" fill="#f97316" stroke="#12131a" stroke-width="4"/>
+                            <text x="200" y="126" font-family="Bangers, cursive" font-size="22" fill="#12131a" text-anchor="middle">NÓ GIGANTE!</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 2",
+                        dialogues: [
+                            { speaker: "Robô Laranja", style: "speaker-orange", text: "Isso vai levar pelo menos 40 horas de processamento manual para ser resolvido..." }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#fef3c7"/>
+                            ${drawRobot(185, 132, 1.38, 'orange', 'thinking')}
+                            <text x="295" y="75" font-family="Bangers, cursive" font-size="26" fill="#b45309">40 HORAS...</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 3",
+                        dialogues: [
+                            { speaker: "Robô Verde", style: "speaker-green", text: "40 horas nada! Deixa comigo que eu corto esse nó com estilo em dois segundos!" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#dcfce7"/>
+                            ${drawRobot(185, 130, 1.32, 'green', 'thumbsup')}
+                            <!-- Ferramenta de precisão brilhando -->
+                            <text x="275" y="88" font-size="38">✂️⚡</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 4",
+                        dialogues: [
+                            { speaker: "Mamãe Carla", style: "speaker-carla", text: "Calma, garoto robô. Na tecnologia e na vida, força bruta não resolve tudo. Precisamos de estratégia e paciência." }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#e0f2fe"/>
+                            ${drawCarla(145, 122, 1.22, 'smile')}
+                            ${drawRobot(275, 130, 1.12, 'green', 'normal')}
+                            <!-- Mão da Carla segurando gentilmente -->
+                            <path d="M180,152 Q215,155 245,160" fill="none" stroke="url(#carlaSkin)" stroke-width="11" stroke-linecap="round"/>
+                        </svg>`
+                    }
+                ]
+            },
+            {
+                pageNumber: 5,
+                title: "A Solução Criativa",
+                gridClass: "grid-3-story",
+                panels: [
+                    {
+                        label: "Painel 1",
+                        dialogues: [
+                            { speaker: "Mamãe Carla", style: "speaker-carla", text: "Vejam bem. Se reconectarmos o fluxo de dados na frequência certa, o próprio sistema se desenrosca sozinho." }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 640 240">
+                            ${SVG_DEFS}
+                            <rect width="640" height="240" fill="#0f172a"/>
+                            ${drawCarla(140, 125, 1.22, 'determined')}
+                            <!-- Holograma com Mapa Lógico -->
+                            <g transform="translate(410, 120)">
+                                <rect x="-155" y="-82" width="310" height="164" rx="16" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="3.5"/>
+                                <path d="M-120,0 C-60,-55 60,55 120,0" fill="none" stroke="#38bdf8" stroke-width="5"/>
+                                <circle cx="0" cy="0" r="18" fill="#fde047" stroke="#12131a" stroke-width="3"/>
+                                <text x="0" y="-42" font-family="Fredoka, sans-serif" font-size="15" font-weight="bold" fill="#7dd3fc" text-anchor="middle">PONTO DE RECONEXÃO LÓGICA</text>
+                                <text x="0" y="56" font-family="Bangers, cursive" font-size="18" fill="#4ade80" text-anchor="middle">FREQUÊNCIA: 100% HARMONIA</text>
+                            </g>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 2",
+                        dialogues: [
+                            { speaker: "Bluey", style: "speaker-bluey", text: "A Mamãe Carla é mágica! Ela sempre acha o caminho mais inteligente!" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#ffedd5"/>
+                            ${drawBluey(200, 130, 1.32, 'wave')}
+                            <text x="105" y="75" font-size="30">👏</text>
+                            <text x="275" y="75" font-size="30">🌟</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 3",
+                        dialogues: [
+                            { speaker: "Robô Laranja", style: "speaker-orange", text: "Sincronização iniciada... Executando protocolo de harmonia digital." }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#fef3c7"/>
+                            ${drawRobot(140, 130, 1.18, 'orange', 'thumbsup')}
+                            <!-- Teclado Holográfico Flutuante -->
+                            <rect x="215" y="85" width="150" height="75" rx="10" fill="#0284c7" opacity="0.85" stroke="#12131a" stroke-width="3"/>
+                            <text x="290" y="128" font-family="Bangers, cursive" font-size="20" fill="#fef08a" text-anchor="middle">SYNC OK!</text>
+                        </svg>`
+                    }
+                ]
+            },
+            {
+                pageNumber: 6,
+                title: "O Momento de Tensão",
+                gridClass: "grid-2x2",
+                panels: [
+                    {
+                        label: "Painel 1",
+                        ono: { text: "ZZZT! BIP!", cls: "ono-alarm" },
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#1e1b4b"/>
+                            <!-- Raios de Energia Piscando -->
+                            <polygon points="180,10 130,115 195,115 155,230 275,95 205,95" fill="#facc15" stroke="#12131a" stroke-width="3"/>
+                            <circle cx="200" cy="120" r="85" fill="none" stroke="#ef4444" stroke-width="6" stroke-dasharray="18 12"/>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 2",
+                        dialogues: [
+                            { speaker: "Robô Verde", style: "speaker-green", shout: true, text: "Socorro! O sistema vai explodir em confetes digitais?!" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#fee2e2"/>
+                            ${drawRobot(200, 132, 1.32, 'green', 'scared')}
+                            <rect x="75" y="45" width="14" height="14" fill="#38bdf8" transform="rotate(20 75 45)"/>
+                            <rect x="305" y="55" width="14" height="14" fill="#f97316" transform="rotate(-15 305 55)"/>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 3",
+                        dialogues: [
+                            { speaker: "Bluey", style: "speaker-bluey", text: "Relaxa, verdinho! É só o sistema reiniciando!" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#e0f2fe"/>
+                            ${drawBluey(145, 130, 1.15, 'smile')}
+                            ${drawRobot(265, 130, 1.15, 'green', 'normal')}
+                            <!-- Mãos dadas -->
+                            <circle cx="205" cy="185" r="10" fill="#38bdf8" stroke="#12131a" stroke-width="2"/>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 4",
+                        dialogues: [
+                            { speaker: "Mamãe Carla", style: "speaker-carla", text: "Agora é com a gente. Conectando você... para sempre!" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#dbeafe"/>
+                            ${drawCarla(175, 122, 1.28, 'smile')}
+                            <!-- Botão Holográfico Final -->
+                            <circle cx="295" cy="135" r="34" fill="#00a8ff" stroke="#12131a" stroke-width="3.5"/>
+                            <text x="295" y="140" font-family="Bangers, cursive" font-size="18" fill="#ffffff" text-anchor="middle">ENTER</text>
+                        </svg>`
+                    }
+                ]
+            },
+            {
+                pageNumber: 7,
+                title: "O Retorno da Luz",
+                gridClass: "grid-2x2",
+                panels: [
+                    {
+                        label: "Painel 1",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#fef08a"/>
+                            <!-- Explosão de Luz Azul e Dourada -->
+                            <circle cx="200" cy="120" r="130" fill="#38bdf8" opacity="0.55"/>
+                            <circle cx="200" cy="120" r="85" fill="#fde047"/>
+                            <circle cx="200" cy="120" r="45" fill="#ffffff"/>
+                            <!-- Cabos Agora Retos e Luminosos -->
+                            <line x1="20" y1="90" x2="380" y2="90" stroke="#0284c7" stroke-width="8"/>
+                            <line x1="20" y1="120" x2="380" y2="120" stroke="#f59e0b" stroke-width="8"/>
+                            <line x1="20" y1="150" x2="380" y2="150" stroke="#22c55e" stroke-width="8"/>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 2",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#0f172a"/>
+                            <rect x="35" y="25" width="330" height="190" rx="14" fill="#064e3b" stroke="#22c55e" stroke-width="4"/>
+                            <polyline points="60,175 125,140 190,150 265,85 335,55" fill="none" stroke="#4ade80" stroke-width="7" stroke-linecap="round"/>
+                            <text x="200" y="195" font-family="Bangers, cursive" font-size="28" fill="#fef08a" text-anchor="middle" letter-spacing="1.5">SINAL 100% RESTABELECIDO!</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 3",
+                        dialogues: [
+                            { speaker: "Cidadãos da Cidade Criativa", style: "speaker-citizens", text: "Voltou! Obrigado, equipe CMtech!" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#e0f2fe"/>
+                            <!-- Telas Pequenas com Cidadãos Comemorando -->
+                            <rect x="28" y="30" width="155" height="175" rx="12" fill="#ffffff" stroke="#12131a" stroke-width="3"/>
+                            <circle cx="105" cy="95" r="24" fill="#fde68a" stroke="#12131a" stroke-width="2.5"/>
+                            <path d="M96,98 Q105,108 114,98" fill="none" stroke="#12131a" stroke-width="2.5"/>
+                            <text x="105" y="155" font-size="28" text-anchor="middle">🙌📱</text>
+
+                            <rect x="215" y="30" width="155" height="175" rx="12" fill="#ffffff" stroke="#12131a" stroke-width="3"/>
+                            <circle cx="292" cy="95" r="24" fill="#fed7aa" stroke="#12131a" stroke-width="2.5"/>
+                            <path d="M283,98 Q292,108 301,98" fill="none" stroke="#12131a" stroke-width="2.5"/>
+                            <text x="292" y="155" font-size="28" text-anchor="middle">🎉💻</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 4",
+                        ono: { text: "TOCA AQUI!", cls: "ono-bip" },
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#fef3c7"/>
+                            ${drawRobot(135, 130, 1.18, 'green', 'thumbsup')}
+                            ${drawRobot(265, 135, 1.12, 'orange', 'thumbsup')}
+                            <text x="200" y="95" font-size="36" text-anchor="middle">💥✨</text>
+                        </svg>`
+                    }
+                ]
+            },
+            {
+                pageNumber: 8,
+                title: "O Descanso Merecido",
+                gridClass: "grid-2x2",
+                panels: [
+                    {
+                        label: "Painel 1",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#fffbeb"/>
+                            <circle cx="200" cy="135" r="120" fill="#fef3c7"/>
+                            ${drawLabTable(200, 145, 320)}
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 2",
+                        dialogues: [
+                            { speaker: "Mamãe Carla", style: "speaker-carla", text: "Missão cumprida com sucesso, equipe. Vocês foram incríveis hoje." }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#e0f2fe"/>
+                            ${drawCarla(185, 125, 1.3, 'smile')}
+                            <!-- Xícara na mão -->
+                            <rect x="235" y="145" width="24" height="20" rx="4" fill="#fef3c7" stroke="#12131a" stroke-width="2.5"/>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 3",
+                        dialogues: [
+                            { speaker: "Bluey", style: "speaker-bluey", text: "Trabalhar em equipe com você é a melhor parte do meu dia." }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#ffedd5"/>
+                            ${drawBluey(200, 130, 1.32, 'smile')}
+                            <text x="280" y="75" font-size="30">🧡</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 4",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#f1f5f9"/>
+                            ${drawRobot(140, 132, 1.15, 'green', 'normal')}
+                            ${drawRobot(265, 138, 1.05, 'orange', 'thinking')}
+                            <text x="200" y="55" font-family="Fredoka, sans-serif" font-size="16" font-weight="bold" fill="#475569" text-anchor="middle">MODO DESCANSO ATIVADO</text>
+                        </svg>`
+                    }
+                ]
+            },
+            {
+                pageNumber: 9,
+                title: "A Lição do Dia",
+                gridClass: "grid-2x2",
+                panels: [
+                    {
+                        label: "Painel 1",
+                        narration: "A tecnologia nos conecta por fios e ondas invisíveis, mas o que realmente mantém tudo funcionando é a união e o carinho.",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#e0f2fe"/>
+                            ${drawCarla(145, 125, 1.25, 'smile')}
+                            <!-- Caderno de Capa Preta -->
+                            <rect x="225" y="110" width="95" height="72" rx="6" fill="#1e293b" stroke="#12131a" stroke-width="3"/>
+                            <line x1="272" y1="110" x2="272" y2="182" stroke="#64748b" stroke-width="2"/>
+                            <text x="250" y="145" font-size="18">✍️</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 2",
+                        ono: { text: "Zzz-bip...", cls: "ono-sleep" },
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#eef2ff"/>
+                            ${drawRobot(145, 135, 1.15, 'green', 'thinking')}
+                            ${drawRobot(265, 140, 1.05, 'orange', 'thinking')}
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 3",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#fff7ed"/>
+                            ${drawBluey(145, 130, 1.15, 'smile')}
+                            ${drawRobot(265, 135, 1.12, 'green', 'normal')}
+                            <!-- Mantinha Colorida -->
+                            <path d="M225,155 Q265,140 305,155 L312,210 L218,210 Z" fill="#38bdf8" stroke="#12131a" stroke-width="3"/>
+                            <line x1="223" y1="175" x2="307" y2="175" stroke="#fde047" stroke-width="5"/>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 4",
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#0f172a"/>
+                            <!-- Janela Estrelada -->
+                            <rect x="175" y="22" width="195" height="175" rx="12" fill="#1e3a8a" stroke="#38bdf8" stroke-width="3.5"/>
+                            <circle cx="215" cy="55" r="3" fill="#fef08a"/>
+                            <circle cx="315" cy="48" r="3.5" fill="#fef08a"/>
+                            <circle cx="265" cy="75" r="2.5" fill="#ffffff"/>
+                            <rect x="195" y="130" width="32" height="67" fill="#0f172a"/>
+                            <rect x="240" y="110" width="40" height="87" fill="#172554"/>
+                            <rect x="295" y="125" width="45" height="72" fill="#0f172a"/>
+                            ${drawCarla(105, 128, 1.2, 'smile')}
+                        </svg>`
+                    }
+                ]
+            },
+            {
+                pageNumber: 10,
+                title: "Fim de mais um Dia na CMtech",
+                gridClass: "grid-finale",
+                panels: [
+                    {
+                        label: "Painel 1 - Cena Panorâmica",
+                        art: `
+                        <svg viewBox="0 0 640 260">
+                            ${SVG_DEFS}
+                            <rect width="640" height="260" fill="#fffbeb"/>
+                            <circle cx="320" cy="145" r="210" fill="#fef3c7"/>
+                            ${drawCarla(145, 120, 1.12, 'smile')}
+                            ${drawBluey(265, 132, 1.05, 'wave')}
+                            ${drawRobot(390, 128, 1.05, 'green', 'thumbsup')}
+                            ${drawRobot(505, 136, 0.98, 'orange', 'thinking')}
+                            ${drawLabTable(320, 200, 460)}
+                        </svg>`
+                    },
+                    {
+                        label: "Painel 2 - Mensagem Final",
+                        dialogues: [
+                            { speaker: "Mamãe Carla", style: "speaker-carla", text: "E lembre-se: não importa o desafio, a CMtech está sempre conectando você ao que há de melhor. Até a próxima aventura!" }
+                        ],
+                        art: `
+                        <svg viewBox="0 0 400 240">
+                            ${SVG_DEFS}
+                            <rect width="400" height="240" fill="#dbeafe"/>
+                            <circle cx="200" cy="120" r="105" fill="#93c5fd"/>
+                            ${drawCarla(200, 122, 1.35, 'smile')}
+                            <text x="310" y="70" font-size="32">💙</text>
+                        </svg>`
+                    },
+                    {
+                        label: "Painel Final (Rodapé)",
+                        isFinaleBanner: true
+                    }
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           4. CONTROLE DE ESTADO E RENDERIZAÇÃO INTERATIVA
+           ========================================================================== */
+        let currentPage = 0; // 0 = Capa, 1..10 = Páginas da HQ
+        let readAllMode = false;
+
+        function initReader() {
+            renderPagePills();
+            renderStage();
+        }
+
+        function renderPagePills() {
+            const nav = document.getElementById('page-pills-nav');
+            let html = `<button class="page-pill ${currentPage === 0 && !readAllMode ? 'active' : ''}" onclick="goToPage(0)" title="Capa">C</button>`;
+            for (let i = 1; i <= COMIC_PAGES.length; i++) {
+                const isActive = (!readAllMode && currentPage === i) ? 'active' : '';
+                html += `<button class="page-pill ${isActive}" onclick="goToPage(${i})" title="Página ${i}">${i}</button>`;
+            }
+            nav.innerHTML = html;
+        }
+
+        function updateProgress() {
+            const bar = document.getElementById('progress-bar');
+            if (readAllMode) {
+                bar.style.width = '100%';
+            } else {
+                const pct = (currentPage / COMIC_PAGES.length) * 100;
+                bar.style.width = `${pct}%`;
+            }
+        }
+
+        function goToPage(pageNum) {
+            readAllMode = false;
+            currentPage = pageNum;
+            document.getElementById('btn-mode').classList.remove('active-mode');
+            document.getElementById('btn-mode').textContent = '📜 Ver Todas as Páginas';
+
+            // Som temático ao mudar de página
+            if (pageNum === 2 || pageNum === 6) playSound('alarm');
+            else if (pageNum === 7 || pageNum === 10) playSound('success');
+            else playSound('page');
+
+            renderPagePills();
+            renderStage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleReadMode() {
+            readAllMode = !readAllMode;
+            const btn = document.getElementById('btn-mode');
+            if (readAllMode) {
+                btn.classList.add('active-mode');
+                btn.textContent = '📖 Voltar ao Modo Página';
+                playSound('bip');
+            } else {
+                btn.classList.remove('active-mode');
+                btn.textContent = '📜 Ver Todas as Páginas';
+                playSound('page');
+            }
+            renderPagePills();
+            renderStage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCoverHTML() {
+            return `
+            <section class="cover-sheet">
+                <div class="cover-rays"></div>
+                <div class="cover-content">
+                    <span class="cover-issue-pill">EDIÇÃO ESPECIAL • 10 PÁGINAS</span>
+                    <h1 class="cover-title">As Aventuras de Mamãe Carlamitertech e sua Turminha</h1>
+                    <p class="cover-subtitle">Uma história sobre tecnologia, criatividade, trabalho em equipe e carinho!</p>
+
+                    <div class="cover-art-frame">
+                        ${getCoverArtSVG()}
+                    </div>
+
+                    <div class="cast-cards">
+                        <div class="cast-card">
+                            <h4>💙 Mamãe Carlamitertech</h4>
+                            <p>A líder criativa da turma, com seu cabelo azul marcante, óculos modernos e blusa "CMtech - Conectando você".</p>
+                        </div>
+                        <div class="cast-card">
+                            <h4>🎧 Bluey (Menina Azul)</h4>
+                            <p>A mascote animada de pele azul vibrante, cabelo castanho, fones de ouvido e jaqueta laranja.</p>
+                        </div>
+                        <div class="cast-card">
+                            <h4>💚 Robô 1 (Verde)</h4>
+                            <p>O robô brincalhão de olhos verdes brilhantes, fã de tecnologia rápida e travessuras.</p>
+                        </div>
+                        <div class="cast-card">
+                            <h4>🧡 Robô 2 (Laranja)</h4>
+                            <p>O robô pensativo e analítico de olhos laranjas, sempre refletindo sobre o futuro.</p>
+                        </div>
+                    </div>
+
+                    <button class="start-cta" onclick="goToPage(1)">🚀 LER HISTÓRIA (PÁGINA 1)</button>
+                </div>
+            </section>`;
+        }
+
+        function renderComicPageHTML(pageObj) {
+            const panelsHTML = pageObj.panels.map(panel => {
+                if (panel.isFinaleBanner) {
+                    return `
+                    <article class="panel" style="min-height: auto; border: none; box-shadow: none; background: transparent;">
+                        <div class="finale-logo-banner">
+                            <h2>✨ Mamãe Carlamitertech e sua Turminha — Fim! ✨</h2>
+                            <span class="cm-slogan">CMtech • Conectando você</span>
+                        </div>
+                    </article>`;
+                }
+
+                const narrationHTML = panel.narration
+                    ? `<div class="narration-box">${panel.narration}</div>`
+                    : '';
+
+                const onoHTML = panel.ono
+                    ? `<div class="onomatopoeia ${panel.ono.cls}">${panel.ono.text}</div>`
+                    : '';
+
+                const dialoguesHTML = (panel.dialogues && panel.dialogues.length > 0)
+                    ? `<div class="dialogue-layer">
+                        ${panel.dialogues.map(d => `
+                            <div class="speech-bubble ${d.shout ? 'shout' : ''}">
+                                <span class="speaker-tag ${d.style}">${d.speaker}</span>
+                                <span>"${d.text}"</span>
+                            </div>
+                        `).join('')}
+                       </div>`
+                    : '';
+
+                return `
+                <article class="panel">
+                    <span class="panel-badge">${panel.label}</span>
+                    ${narrationHTML}
+                    <div class="panel-art">
+                        ${onoHTML}
+                        ${panel.art}
+                    </div>
+                    ${dialoguesHTML}
+                </article>`;
+            }).join('');
+
+            return `
+            <section class="comic-sheet">
+                <div class="sheet-header">
+                    <span class="page-number-tag">PÁGINA ${pageObj.pageNumber} DE ${COMIC_PAGES.length}</span>
+                    <h2 class="page-chapter-title">${pageObj.title}</h2>
+                </div>
+                <div class="panels-grid ${pageObj.gridClass}">
+                    ${panelsHTML}
+                </div>
+            </section>`;
+        }
+
+        function renderBottomNavHTML() {
+            if (readAllMode) {
+                return `
+                <div class="bottom-nav">
+                    <button class="comic-btn" onclick="goToPage(0)">🏠 Voltar para a Capa</button>
+                    <span class="page-indicator-text">MODO LEITURA COMPLETA (PÁGINAS 1 A 10)</span>
+                    <button class="comic-btn primary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Topo da Página</button>
+                </div>`;
+            }
+
+            if (currentPage === 0) return '';
+
+            const prevDisabled = currentPage <= 0 ? 'disabled' : '';
+            const nextLabel = currentPage < COMIC_PAGES.length
+                ? `Próxima Página (${currentPage + 1}) ➡️`
+                : '🏠 Voltar para a Capa';
+            const nextAction = currentPage < COMIC_PAGES.length
+                ? `goToPage(${currentPage + 1})`
+                : 'goToPage(0)';
+
+            return `
+            <div class="bottom-nav">
+                <button class="comic-btn" ${prevDisabled} onclick="goToPage(${currentPage - 1})">⬅️ Página Anterior</button>
+                <span class="page-indicator-text">PÁGINA ${currentPage} / ${COMIC_PAGES.length}</span>
+                <button class="comic-btn primary" onclick="${nextAction}">${nextLabel}</button>
+            </div>`;
+        }
+
+        function renderStage() {
+            const stage = document.getElementById('reader-stage');
+            updateProgress();
+
+            if (readAllMode) {
+                let allHTML = renderCoverHTML();
+                COMIC_PAGES.forEach(p => {
+                    allHTML += renderComicPageHTML(p);
+                });
+                allHTML += renderBottomNavHTML();
+                stage.innerHTML = allHTML;
+            } else if (currentPage === 0) {
+                stage.innerHTML = renderCoverHTML();
+            } else {
+                const pageObj = COMIC_PAGES[currentPage - 1];
+                stage.innerHTML = renderComicPageHTML(pageObj) + renderBottomNavHTML();
+            }
+        }
+
+        // Navegação por teclado (setas esquerda e direita)
+        document.addEventListener('keydown', (e) => {
+            if (readAllMode) return;
+            if (e.key === 'ArrowRight' && currentPage < COMIC_PAGES.length) {
+                goToPage(currentPage + 1);
+            } else if (e.key === 'ArrowLeft' && currentPage > 0) {
+                goToPage(currentPage - 1);
+            }
+        });
+
+        window.onload = initReader;
+    </script>
+</body>
+</html>
+```
